@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Portal | Neustadt RP</title>
+  <meta name="description" content="Discord Login, automatische Profilabfrage, Bewerbungen und Tickets für Neustadt Roleplay.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="brand" href="index.html">Neustadt RP</a>
+      <nav class="nav-links">
+        <a href="index.html">Startseite</a>
+        <a href="regelwerk.html">Regelwerk</a>
+        <a href="bewerbung.html">Bewerbung</a>
+        <a href="team.html">Team</a>
+        <a href="fraktionen.html">Fraktionen</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="support.html">Support+</a>
+        <a href="discord-portal.html" class="active">Portal</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/.netlify/functions/discord-login" class="btn btn-primary">Discord Login</a>
+        <button class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="container section">
+      <div class="section-head">
+        <div class="section-kicker">Discord Abfrage</div>
+        <h1 class="mega-title">Neustadt <span class="gradient-text">Portal</span></h1>
+        <p class="page-copy">Melde dich mit Discord an. Danach füllt die Webseite Discord-Name, ID und Profildaten automatisch aus. Bewerbungen und Tickets werden anschließend über deinen Bot an Discord übertragen.</p>
+      </div>
+
+      <div id="mainAlert" class="alert hidden"></div>
+
+      <div id="loggedOutBox" class="glass-panel cta-center">
+        <div class="section-kicker">Nicht angemeldet</div>
+        <h2 class="mega-title" style="font-size:clamp(2.2rem, 5vw, 4rem);">Mit Discord verbinden</h2>
+        <p class="lead">Damit wir deinen Discord-Namen und deine Discord-ID automatisch übernehmen können, musst du dich einmal über Discord anmelden.</p>
+        <div class="hero-actions" style="justify-content:center; margin-top:20px;">
+          <a href="/.netlify/functions/discord-login" class="btn btn-primary">Mit Discord anmelden</a>
+        </div>
+      </div>
+
+      <div id="loggedInBox" class="portal-layout hidden">
+        <aside class="glass-panel profile-card">
+          <div id="avatarBox" class="discord-avatar">N</div>
+          <h2 id="profileName" class="profile-name">Nicht geladen</h2>
+          <div class="profile-meta">
+            <div><strong>Username:</strong> <span id="profileUsername">Nicht geladen</span></div>
+            <div><strong>Discord ID:</strong> <span id="profileId">Nicht geladen</span></div>
+          </div>
+
+          <div class="status-list">
+            <div class="status-line"><span>Serverstatus</span><span id="guildStatus" class="pill purple">Lädt</span></div>
+            <div class="status-line"><span>Beitritt</span><span id="joinedAt">Lädt</span></div>
+            <div class="status-line" style="align-items:flex-start;"><span>Rollen</span><span id="roleStatus" style="text-align:right;">Lädt</span></div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:22px;">
+            <a href="/.netlify/functions/logout" class="btn btn-secondary btn-wide">Abmelden</a>
+          </div>
+        </aside>
+
+        <section id="formsBox" class="glass-panel">
+          <div class="portal-tabs">
+            <button class="tab-btn active" data-target="teamApplicationTab">Team-Bewerbung</button>
+            <button class="tab-btn" data-target="ticketTab">Ticket erstellen</button>
+            <button class="tab-btn" data-target="supportChatTab">Support Chat</button>
+          </div>
+
+          <div id="teamApplicationTab" class="portal-tab">
+            <h2 style="margin-top:0; font-size:2.2rem; letter-spacing:-.04em;">Team-Bewerbung</h2>
+            <p class="lead">Discord-Daten werden automatisch übernommen. Du musst nur noch deine Bewerbung ausfüllen.</p>
+
+            <div id="applicationAlert" class="alert hidden"></div>
+
+            <form id="teamApplicationForm" class="portal-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Discord Name</label>
+                  <input id="appDiscordName" name="discordName" readonly>
+                </div>
+                <div class="field">
+                  <label>Discord ID</label>
+                  <input id="appDiscordId" name="discordId" readonly>
+                </div>
+                <div class="field">
+                  <label>Alter</label>
+                  <input name="age" type="number" min="12" max="99" placeholder="z. B. 18" required>
+                </div>
+                <div class="field">
+                  <label>Gewünschte Position</label>
+                  <select name="position" required>
+                    <option value="">Bitte auswählen</option>
+                    <option>Support</option>
+                    <option>Moderator</option>
+                    <option>Community Management</option>
+                    <option>Fraktionsverwaltung</option>
+                    <option>Developer</option>
+                    <option>Content Creator</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Erfahrung</label>
+                <textarea name="experience" placeholder="Welche Erfahrung hast du bereits im Team, Support oder RP-Bereich?" required></textarea>
+              </div>
+
+              <div class="field">
+                <label>Warum möchtest du ins Neustadt Team?</label>
+                <textarea name="motivation" placeholder="Schreibe deine Motivation..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label>Onlinezeiten</label>
+                <input name="availability" placeholder="z. B. Mo-Fr ab 18 Uhr, Wochenende flexibel" required>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Bewerbung an Discord senden</button>
+            </form>
+          </div>
+
+          <div id="ticketTab" class="portal-tab hidden">
+            <h2 style="margin-top:0; font-size:2.2rem; letter-spacing:-.04em;">Webseiten-Ticket</h2>
+            <p class="lead">Erstelle direkt über die Webseite ein Ticket. Je nach Einstellung erstellt der Bot einen Discord-Channel oder sendet ein Embed in den Ticket-Log.</p>
+
+            <div id="ticketAlert" class="alert hidden"></div>
+
+            <form id="ticketForm" class="portal-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Discord Name</label>
+                  <input id="ticketDiscordName" name="discordName" readonly>
+                </div>
+                <div class="field">
+                  <label>Discord ID</label>
+                  <input id="ticketDiscordId" name="discordId" readonly>
+                </div>
+                <div class="field">
+                  <label>Kategorie</label>
+                  <select name="category" required>
+                    <option value="">Bitte auswählen</option>
+                    <option>Allgemeiner Support</option>
+                    <option>Bewerbung</option>
+                    <option>Bug melden</option>
+                    <option>Fraktion</option>
+                    <option>Entbannungsanfrage</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Priorität</label>
+                  <select name="priority" required>
+                    <option>Normal</option>
+                    <option>Wichtig</option>
+                    <option>Dringend</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Anliegen</label>
+                <textarea name="message" placeholder="Beschreibe dein Anliegen so genau wie möglich..." required></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Ticket erstellen</button>
+            </form>
+          </div>
+
+          <div id="supportChatTab" class="portal-tab hidden">
+            <h2 style="margin-top:0; font-size:2.2rem; letter-spacing:-.04em;">Support Portal</h2>
+            <p class="lead">Hier kannst du nach dem Erstellen eines Webseiten-Tickets direkt mit dem Support schreiben. Die Nachrichten laufen über deinen Discord-Ticket-Channel.</p>
+
+            <div id="chatAlert" class="alert hidden"></div>
+
+            <div class="chat-shell">
+              <div class="chat-head">
+                <div>
+                  <h3>Dein Support-Chat</h3>
+                  <p id="chatStatus">Noch kein Ticket-Channel verbunden.</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="refreshChatBtn" class="btn btn-secondary" type="button">Aktualisieren</button>
+                </div>
+              </div>
+
+              <div id="chatMessages" class="chat-messages">
+                <div class="chat-empty">Erstelle zuerst ein Ticket. Danach erscheint hier dein Support-Chat.</div>
+              </div>
+
+              <form id="chatForm" class="chat-compose">
+                <textarea id="chatMessageInput" name="message" placeholder="Nachricht an den Support schreiben..." required></textarea>
+                <button class="btn btn-primary" type="submit">Senden</button>
+              </form>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="glass-panel">
+        <div class="section-kicker">Setup Hinweis</div>
+        <h2 style="font-size:2rem; margin:14px 0;">Benötigte Netlify Environment Variables</h2>
+        <p class="lead">Diese Werte trägst du später in Netlify unter Site settings → Environment variables ein. Token und Secrets niemals in HTML oder normales JavaScript schreiben.</p>
+        <pre class="code-box">DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=
+DISCORD_REDIRECT_URI=https://deine-domain.netlify.app/.netlify/functions/discord-callback
+
+DISCORD_BOT_TOKEN=
+DISCORD_GUILD_ID=
+DISCORD_APPLICATION_CHANNEL_ID=
+DISCORD_TICKET_LOG_CHANNEL_ID=
+DISCORD_TICKET_CATEGORY_ID=
+DISCORD_SUPPORT_ROLE_ID=
+
+TICKET_MODE=channel</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 Neustadt Roleplay · Nicht mit Rockstar Games oder Cfx.re verbunden.</div>
+      <div class="footer-links">
+        <a href="regelwerk.html">Regelwerk</a>
+        <a href="bewerbung.html">Bewerbung</a>
+        <a href="support.html">Support</a>
+        <a href="/.netlify/functions/discord-login">Discord Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>
